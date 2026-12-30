@@ -46,6 +46,7 @@ test.describe('Accessibility Tests', () => {
 
       // Run axe accessibility scan
       const accessibilityScanResults = await new AxeBuilder({ page })
+        .exclude('nextjs-portal') // Next.js dev overlay; never part of the shipped page
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
         .analyze();
 
@@ -80,6 +81,7 @@ test.describe('Accessibility Tests', () => {
 
       // Specifically check color contrast
       const accessibilityScanResults = await new AxeBuilder({ page })
+        .exclude('nextjs-portal') // Next.js dev overlay; never part of the shipped page
         .withTags(['color-contrast'])
         .analyze();
 

@@ -72,7 +72,7 @@ export function SegmentedControl<T extends string | number>({
                         type="button"
                         $pressed={pressed}
                         aria-pressed={pressed}
-                        aria-label={option.description ?? option.label}
+                        aria-label={option.description ? `${option.label}, ${option.description}` : option.label}
                         onClick={() => !pressed && onChange(option.value)}
                     >
                         {option.label}
