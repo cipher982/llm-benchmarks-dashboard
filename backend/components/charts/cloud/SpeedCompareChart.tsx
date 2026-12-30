@@ -64,7 +64,7 @@ const SpeedCompareChart: FC<Props> = ({ data }) => {
             <Tooltip />
             <Legend formatter={renderLegendText} />
             {providers.map(provider => (
-                <Bar key={provider} dataKey={provider} fill={providerColors[provider]} />
+                <Bar key={provider} name={provider} dataKey={(item: CombinedDataItem) => item[provider]} fill={providerColors[provider]} />
             ))}
         </BarChart>
     );

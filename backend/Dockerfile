@@ -1,4 +1,4 @@
-FROM node:20-alpine AS builder
+FROM node:22-alpine AS builder
 
 WORKDIR /app
 
@@ -27,7 +27,7 @@ COPY tsconfig.json ./
 RUN npm run build
 
 # Production stage
-FROM node:20-alpine
+FROM node:22-alpine
 
 WORKDIR /app
 
@@ -35,7 +35,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install only production dependencies and curl for health checks
-RUN npm ci --only=production && \
+RUN npm ci --omit=dev && \
     apk add --no-cache curl
 
 # Copy built application from builder stage
